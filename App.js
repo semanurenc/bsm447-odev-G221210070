@@ -1,8 +1,15 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View, FlatList, TextInput, Button } from 'react-native';
+import { StyleSheet, Text, View, FlatList, TextInput, Button, TouchableOpacity } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import DetailScreen from './screens/DetailScreen';
+import SavedScreen from './screens/SavedScreen';
 
-export default function App() {
+const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
+function HomeScreen({ navigation }) {
   const [vehicles, setVehicles] = useState([]);
   const [nextPage, setNextPage] = useState(null);
   const [search, setSearch] = useState('');
@@ -58,8 +65,12 @@ ListFooterComponent={
 }
   keyExtractor={(item) => item.url}
   renderItem={({ item }) => (
+  <TouchableOpacity
+    onPress={() => navigation.navigate('Detail', { vehicle: item })}
+  >
     <Text>{item.name}</Text>
-  )}
+  </TouchableOpacity>
+)}
 />
 
       <StatusBar style="auto" />
@@ -85,3 +96,36 @@ const styles = StyleSheet.create({
   marginVertical: 15,
 },
 });
+function TabScreens() {
+  return (
+    <Tab.Navigator>
+      <Tab.Screen
+        name="Liste"
+        component={HomeScreen}
+        options={{ title: 'Araç Listesi' }}
+      />
+      <Tab.Screen
+        name="Kaydedilenler"
+        component={SavedScreen}
+      />
+    </Tab.Navigator>
+  );
+}
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen
+  name="Home"
+  component={TabScreens}
+  options={{ headerShown: false }}
+/>
+        <Stack.Screen
+          name="Detail"
+          component={DetailScreen}
+          options={{ title: 'Araç Detayı' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
