@@ -62,8 +62,14 @@ setIsSaved(false);
   return (
     <View style={styles.container}>
       <Text>{vehicle.name}</Text>
-      <Text>Model: {vehicle.model}</Text>
-      <Text>Üretici: {vehicle.manufacturer}</Text>
+      <Text>
+  Model: {vehicle.model === 'unknown' ? 'Bilinmiyor' : vehicle.model}
+</Text>
+      <Text>
+  Üretici: {vehicle.manufacturer === 'unknown'
+    ? 'Bilinmiyor'
+    : vehicle.manufacturer}
+</Text>
       <Text>Uzunluk: {vehicle.length === 'unknown' ? 'Bilinmiyor' : vehicle.length + ' m'}</Text>
 
 <Text>Personel: {vehicle.crew === 'unknown' ? 'Bilinmiyor' : vehicle.crew}</Text>
