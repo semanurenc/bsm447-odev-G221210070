@@ -34,7 +34,12 @@ const loadMore = () => {
 };
   return (
     <View style={styles.container}>
-      <Text style={{ fontSize: 24, fontWeight: 'bold' }}>
+      <Text style={{
+  fontSize: 24,
+  fontWeight: 'bold',
+  color: '#FFE81F',
+  marginBottom: 10,
+}}>
   Star Wars Araç Ansiklopedisi
 </Text>
 
@@ -66,9 +71,12 @@ ListFooterComponent={
   keyExtractor={(item) => item.url}
   renderItem={({ item }) => (
   <TouchableOpacity
+    style={styles.vehicleCard}
     onPress={() => navigation.navigate('Detail', { vehicle: item })}
   >
-    <Text>{item.name}</Text>
+    <Text style={{ color: '#FFFFFF', fontSize: 16 }}>
+      {item.name}
+    </Text>
   </TouchableOpacity>
 )}
 />
@@ -81,7 +89,7 @@ ListFooterComponent={
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#101827',
     alignItems: 'center',
     justifyContent: 'center',
     paddingTop: 60,
@@ -89,13 +97,26 @@ const styles = StyleSheet.create({
 
   searchInput: {
   width: '90%',
+  backgroundColor: '#1E293B',
+  color: '#FFFFFF',
   borderWidth: 1,
-  borderColor: '#ccc',
-  borderRadius: 8,
-  padding: 10,
+  borderColor: '#475569',
+  borderRadius: 10,
+  padding: 12,
   marginVertical: 15,
 },
+
+vehicleCard: {
+  backgroundColor: '#1E293B',
+  padding: 16,
+  marginVertical: 6,
+  marginHorizontal: 10,
+  borderRadius: 12,
+  borderWidth: 1,
+  borderColor: '#334155',
+},
 });
+
 function TabScreens() {
   return (
     <Tab.Navigator>
