@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Button, Alert } from 'react-native';
+import { View, Text, StyleSheet, Button, Alert, TouchableOpacity } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useState, useEffect } from 'react';
 
@@ -61,29 +61,64 @@ setIsSaved(false);
 };
   return (
     <View style={styles.container}>
-      <Text>{vehicle.name}</Text>
-      <Text>
-  Model: {vehicle.model === 'unknown' ? 'Bilinmiyor' : vehicle.model}
-</Text>
-      <Text>
-  Üretici: {vehicle.manufacturer === 'unknown'
-    ? 'Bilinmiyor'
-    : vehicle.manufacturer}
-</Text>
-      <Text>Uzunluk: {vehicle.length === 'unknown' ? 'Bilinmiyor' : vehicle.length + ' m'}</Text>
+      <Text style={styles.title}>{vehicle.name}</Text>
+      <View style={styles.infoCard}>
+  <Text style={styles.infoText}>
+    Model: {vehicle.model === 'unknown' ? 'Bilinmiyor' : vehicle.model}
+  </Text>
+</View>
 
-<Text>Personel: {vehicle.crew === 'unknown' ? 'Bilinmiyor' : vehicle.crew}</Text>
+      <View style={styles.infoCard}>
+  <Text style={styles.infoText}>
+    Üretici: {vehicle.manufacturer === 'unknown'
+      ? 'Bilinmiyor'
+      : vehicle.manufacturer}
+  </Text>
+</View>
 
-<Text>Yolcu kapasitesi: {vehicle.passengers === 'unknown' ? 'Bilinmiyor' : vehicle.passengers}</Text>
-      <Text>
-  Fiyat: {vehicle.cost_in_credits === 'unknown'
-    ? 'Bilinmiyor'
-    : vehicle.cost_in_credits + ' kredi'}
-</Text>
-<Button
-  title={isSaved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+      <View style={styles.infoCard}>
+  <Text style={styles.infoText}>
+    Uzunluk: {vehicle.length === 'unknown'
+      ? 'Bilinmiyor'
+      : vehicle.length + ' m'}
+  </Text>
+</View>
+
+
+<View style={styles.infoCard}>
+  <Text style={styles.infoText}>
+    Personel: {vehicle.crew === 'unknown'
+      ? 'Bilinmiyor'
+      : vehicle.crew}
+  </Text>
+</View>
+
+
+<View style={styles.infoCard}>
+  <Text style={styles.infoText}>
+    Yolcu kapasitesi: {vehicle.passengers === 'unknown'
+      ? 'Bilinmiyor'
+      : vehicle.passengers}
+  </Text>
+</View>
+
+      <View style={styles.infoCard}>
+  <Text style={styles.infoText}>
+    Fiyat: {vehicle.cost_in_credits === 'unknown'
+      ? 'Bilinmiyor'
+      : vehicle.cost_in_credits + ' kredi'}
+  </Text>
+</View>
+
+<TouchableOpacity
+  style={styles.saveButton}
   onPress={saveVehicle}
-/>
+>
+  <Text style={styles.saveButtonText}>
+    {isSaved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+  </Text>
+</TouchableOpacity>
+
     </View>
   );
 }
@@ -91,7 +126,44 @@ setIsSaved(false);
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#101827',
     padding: 20,
   },
+
+  title: {
+    color: '#FFE81F',
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginBottom: 20,
+    textAlign: 'center',
+  },
+
+  infoCard: {
+  backgroundColor: '#1E293B',
+  padding: 15,
+  marginBottom: 12,
+  borderRadius: 12,
+  borderWidth: 1,
+  borderColor: '#334155',
+},
+
+infoText: {
+  color: '#FFFFFF',
+  fontSize: 15,
+},
+
+saveButton: {
+  backgroundColor: '#FFE81F',
+  padding: 16,
+  borderRadius: 12,
+  marginTop: 15,
+  alignItems: 'center',
+},
+
+saveButtonText: {
+  color: '#101827',
+  fontSize: 16,
+  fontWeight: 'bold',
+},
+
 });
