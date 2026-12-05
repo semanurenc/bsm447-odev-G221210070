@@ -6,6 +6,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import DetailScreen from './screens/DetailScreen';
 import SavedScreen from './screens/SavedScreen';
+import { Ionicons } from '@expo/vector-icons';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -34,27 +35,73 @@ const loadMore = () => {
 };
   return (
     <View style={styles.container}>
-      <Text style={{
-  fontSize: 24,
-  fontWeight: 'bold',
-  color: '#FFE81F',
-  marginBottom: 10,
-}}>
-  Star Wars Araç Ansiklopedisi
-</Text>
+      
+<View style={{ alignItems: 'center', marginBottom: 18 }}>
+  <Text style={{
+    color: '#94A3B8',
+    fontSize: 10,
+    letterSpacing: 4,
+    marginBottom: 8,
+  }}>
+    GALAKTİK VERİ TABANI
+  </Text>
+
+  <Text style={{
+    color: '#FFE81F',
+    fontSize: 27,
+    fontWeight: 'bold',
+    letterSpacing: 2,
+    textAlign: 'center',
+  }}>
+    STAR WARS
+  </Text>
+
+  <Text style={{
+    color: '#E2E8F0',
+    fontSize: 12,
+    letterSpacing: 2,
+    marginTop: 5,
+  }}>
+    ARAÇ ANSİKLOPEDİSİ
+  </Text>
+</View>
+
+
 
 <TextInput
   placeholder="Araç ara..."
+  placeholderTextColor="#94A3B8"
   value={search}
   onChangeText={setSearch}
   style={styles.searchInput}
 />
-<Button
-  title={sortAscending ? 'A→Z' : 'Z→A'}
+
+
+
+<TouchableOpacity
   onPress={() => setSortAscending(!sortAscending)}
-/>
+  style={{
+  alignSelf: 'center',
+  backgroundColor: '#FFE81F',
+  paddingVertical: 10,
+  paddingHorizontal: 24,
+  borderRadius: 8,
+  marginBottom: 12,
+}}
+>
+  <Text style={{
+    color: '#101827',
+    fontSize: 15,
+    fontWeight: 'bold',
+  }}>
+    {sortAscending ? 'A → Z' : 'Z → A'}
+  </Text>
+</TouchableOpacity>
+
+
 
 <FlatList
+style={{ width: '100%' }}
   data={vehicles
   .filter(item =>
     item.name.toLowerCase().includes(search.toLowerCase())
@@ -65,20 +112,62 @@ const loadMore = () => {
       : b.name.localeCompare(a.name)
   )
 }
+
 ListFooterComponent={
-  nextPage ? <Button title="Daha fazla" onPress={loadMore} /> : null
+  nextPage ? (
+    <TouchableOpacity
+      onPress={loadMore}
+      style={{
+        alignSelf: 'center',
+        borderWidth: 1,
+        borderColor: '#FFE81F',
+        borderRadius: 10,
+        paddingVertical: 12,
+        paddingHorizontal: 24,
+        marginVertical: 20,
+      }}
+    >
+      <Text style={{ color: '#FFE81F', fontSize: 15 }}>
+        DAHA FAZLA YÜKLE
+      </Text>
+    </TouchableOpacity>
+  ) : null
 }
+
   keyExtractor={(item) => item.url}
-  renderItem={({ item }) => (
+  
+renderItem={({ item, index }) => (
   <TouchableOpacity
     style={styles.vehicleCard}
     onPress={() => navigation.navigate('Detail', { vehicle: item })}
   >
-    <Text style={{ color: '#FFFFFF', fontSize: 16 }}>
-      {item.name}
-    </Text>
+    <View style={{ flex: 1 }}>
+      <Text style={{
+        color: '#FFE81F',
+        fontSize: 10,
+        letterSpacing: 2,
+        marginBottom: 7,
+      }}>
+        ARAÇ / {String(index + 1).padStart(2, '0')}
+      </Text>
+
+      <Text style={{
+        color: '#FFFFFF',
+        fontSize: 16,
+        fontWeight: '600',
+      }}>
+        {item.name}
+      </Text>
+    </View>
+
+    <Ionicons
+      name="chevron-forward"
+      size={20}
+      color="#FFE81F"
+    />
   </TouchableOpacity>
 )}
+
 />
 
       <StatusBar style="auto" />
@@ -90,13 +179,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#101827',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingTop: 60,
+    
+    paddingTop: 15,
   },
 
   searchInput: {
   width: '90%',
+  alignSelf: 'center',
   backgroundColor: '#1E293B',
   color: '#FFFFFF',
   borderWidth: 1,
@@ -106,20 +195,51 @@ const styles = StyleSheet.create({
   marginVertical: 15,
 },
 
+
 vehicleCard: {
+  width: '94%',
+  alignSelf: 'center',
   backgroundColor: '#1E293B',
-  padding: 16,
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  padding: 18,
   marginVertical: 6,
-  marginHorizontal: 10,
   borderRadius: 12,
   borderWidth: 1,
-  borderColor: '#334155',
+  borderColor: '#475569',
+  borderLeftWidth: 3,
+  borderLeftColor: '#FFE81F',
 },
+
+
 });
+
+
 
 function TabScreens() {
   return (
-    <Tab.Navigator>
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        headerStyle: {
+          backgroundColor: '#101827',
+        },
+        headerTintColor: '#FFE81F',
+        tabBarStyle: {
+          backgroundColor: '#101827',
+          borderTopColor: '#334155',
+        },
+        tabBarActiveTintColor: '#FFE81F',
+        tabBarInactiveTintColor: '#94A3B8',
+        tabBarIcon: ({ color, size }) => (
+          <Ionicons
+            name={route.name === 'Liste' ? 'list' : 'bookmark'}
+            size={size}
+            color={color}
+          />
+        ),
+      })}
+    >
       <Tab.Screen
         name="Liste"
         component={HomeScreen}
@@ -132,19 +252,45 @@ function TabScreens() {
     </Tab.Navigator>
   );
 }
+
+
+
+
 export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator>
         <Stack.Screen
-  name="Home"
-  component={TabScreens}
-  options={{ headerShown: false }}
-/>
+          name="Home"
+          component={TabScreens}
+          options={{ headerShown: false }}
+        />
+
         <Stack.Screen
           name="Detail"
           component={DetailScreen}
-          options={{ title: 'Araç Detayı' }}
+          options={({ navigation }) => ({
+            title: 'Araç Detayı',
+            headerStyle: {
+              backgroundColor: '#101827',
+            },
+            headerTintColor: '#FFE81F',
+            headerTitleStyle: {
+              fontWeight: 'bold',
+            },
+            
+headerLeft: ({ canGoBack }) =>
+  canGoBack ? (
+    <TouchableOpacity
+      onPress={() => navigation.goBack()}
+      style={{ padding: 8 }}
+    >
+      <Ionicons name="chevron-back" size={28} color="#FFE81F" />
+    </TouchableOpacity>
+  ) : null,
+
+            
+          })}
         />
       </Stack.Navigator>
     </NavigationContainer>
