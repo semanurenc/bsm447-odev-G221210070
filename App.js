@@ -35,6 +35,44 @@ const loadMore = () => {
 };
   return (
     <View style={styles.container}>
+
+
+<View
+  pointerEvents="none"
+  style={StyleSheet.absoluteFill}
+>
+  {[
+    ['8%', '12%', 2],
+    ['14%', '78%', 3],
+    ['22%', '35%', 2],
+    ['28%', '90%', 2],
+    ['36%', '18%', 3],
+    ['43%', '65%', 2],
+    ['51%', '8%', 2],
+    ['58%', '85%', 3],
+    ['66%', '42%', 2],
+    ['73%', '15%', 2],
+    ['81%', '72%', 3],
+    ['89%', '30%', 2],
+    ['95%', '92%', 2],
+  ].map((star, index) => (
+    <View
+      key={index}
+      style={{
+        position: 'absolute',
+        top: star[0],
+        left: star[1],
+        width: star[2],
+        height: star[2],
+        borderRadius: 5,
+        backgroundColor: '#FFFFFF',
+        opacity: 0.7,
+      }}
+    />
+  ))}
+</View>
+
+
       
 <View style={{ alignItems: 'center', marginBottom: 18 }}>
   <Text style={{

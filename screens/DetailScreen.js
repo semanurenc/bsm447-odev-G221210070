@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Button, Alert, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, Button, Alert, TouchableOpacity, Image } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useState, useEffect } from 'react';
 
@@ -61,6 +61,13 @@ setIsSaved(false);
 };
   return (
     <View style={styles.container}>
+    {vehicle.name === 'AT-AT' && (
+  <Image
+    source={require('../assets/at_at.jpg')}
+    style={styles.vehicleImage}
+    resizeMode="cover"
+  />
+)}
       <Text style={styles.title}>{vehicle.name}</Text>
       <View style={styles.infoCard}>
   <Text style={styles.infoText}>
@@ -129,7 +136,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#101827',
     padding: 20,
   },
-
+vehicleImage: {
+  width: '100%',
+  height: 190,
+  borderRadius: 14,
+  marginBottom: 18,
+  borderWidth: 1,
+  borderColor: '#475569',
+},
   title: {
     color: '#FFE81F',
     fontSize: 28,
