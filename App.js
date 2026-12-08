@@ -208,7 +208,7 @@ renderItem={({ item, index }) => (
 
 />
 
-      <StatusBar style="auto" />
+      <StatusBar style="light" />
     </View>
   );
 }
